@@ -32,24 +32,24 @@ Explanation: The original array was [11,13,15,17] and it was rotated 4 times.
 
 """
 
-"""My thought process:
-We starting by taking the middle of the array, and lopping through all the elements that are in the left side of this one, as soon as we find one that is not smaller that the number
-we jump to the next one,once we find it, th enumber we are in is the smallest
+"""My thought process v2:
+We starting by taking the middle of the array, we compare the first and last element of the array, usually we would
+see a normal behavior of the first element being smaller than the middle being smalle than the last element,
+as soon as it is not this behavior, we cut the array in half to which ever side broke the rule because we know that there
+will be a discontinuity in the that part
 """
 
 def findMin(nums):
-    mid = (len(nums)//2)-1
-    index = mid
-    if(len(nums) == 1 ) : return nums[0];
-    if(nums[index] > nums[index+1]) : return nums[index+1];
-    while (nums[index-1]< nums[index]):
-        index-=1
-        if(index == 0):
-            if(nums[-1] > nums[index] ):
-                break
-            index= len(nums)-1
-    
-    return nums[index]
+    left, right = 0, len(nums) - 1
+    while left < right:
+        mid = (left + right) // 2
+        # Here if an element left to another is bigger, that means between those 2 there is a discontinuity
+        if nums[mid] > nums[right]:
+            left = mid + 1
+        else:
+            right = mid
+
+    return nums[left]
 
 
 if __name__ == "__main__":
